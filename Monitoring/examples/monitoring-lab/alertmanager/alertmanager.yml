@@ -1,0 +1,16 @@
+route:
+  receiver: default
+  group_by: ["alertname"]
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 1h
+
+receivers:
+  - name: default
+    webhook_configs:
+      - url: http://webhook:5001/
+        send_resolved: true
+
+inhibit_rules:
+  - source_matchers: ['alertname="TargetDown"', 'job="node"']
+    target_matchers: ['severity="warning"']
